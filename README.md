@@ -22,9 +22,9 @@ A curated list of IPv6 materials and learning resources
 - [RFCs](#rfcs)
 
 ## Books
-- [IPv6 Fundamentals: A Straightforward Approach to Understanding IPv6](https://www.amazon.com.br/IPv6-Fundamentals-Straightforward-Approach-Understanding-ebook/dp/B07212JBMT/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&keywords=IPv6+Fundamentals%3A+A+Straightforward+Approach+to+Understanding+IPv6&qid=1574187978&sr=8-1)
-- [IPv6 Security](https://www.amazon.com.br/IPv6-Security-Networking-Technology-English-ebook/dp/B001PBSDKC/ref=sr_1_1?__mk_pt_BR=%C3%85M%C3%85%C5%BD%C3%95%C3%91&dchild=1&keywords=ipv6+security&qid=1612097420&sr=8-1)
-- [Linux IPv6 HowTo](https://www.tldp.org/HOWTO/Linux+IPv6-HOWTO/) - All-things manual for IPv6 on Linux
+- [IPv6 Fundamentals: A Straightforward Approach to Understanding IPv6](https://www.amazon.com.br/dp/B07212JBMT)
+- [IPv6 Security](https://www.amazon.com.br/dp/B001PBSDKC)
+- [Linux IPv6 HowTo](https://www.tldp.org/HOWTO/Linux+IPv6-HOWTO/) - IPv6 on Linux, end to end.
 
 ## Cheatsheets
 - [IPv6 Essentials Cheat Sheet](http://teachmeipv6.com/IPv6-Essentials-Reference-Sheet.pdf)
@@ -38,26 +38,21 @@ A curated list of IPv6 materials and learning resources
 ## Tools
 - [Bash ULA Generator](https://github.com/adeverteuil/bash-ula-generator)
 - [Radvd](https://github.com/reubenhwk/radvd)
-- [IPv6 Subnet Calculator](https://dailydebian.com/pages/ipv6-subnet-calculator) - Free web tool to expand and compress IPv6 addresses, find the first and last address of a prefix and split a prefix into /64 or other subnets.
+- [IPv6 Subnet Calculator](https://dailydebian.com/pages/ipv6-subnet-calculator) - Web tool: expand/compress addresses, prefix ranges, subnet splits.
 - [ipv6calc](https://github.com/pbiering/ipv6calc) - Address and prefix math, reverse DNS names.
 - [Kea](https://www.isc.org/kea/) - ISC DHCPv6 server with prefix delegation.
 - [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) - RA and DHCPv6 for small networks.
 - [Jool](https://jool.mx/) - NAT64/SIIT on Linux.
-- [ndisc6](https://www.remlab.net/ndisc6/) - `rdisc6` and `ndisc6`, the standard tools to debug RA and ND.
+- [ndisc6](https://www.remlab.net/ndisc6/) - `rdisc6` and `ndisc6` - Debug RA and ND.
 - [Wireshark](https://www.wireshark.org/) - Packet capture and analysis.
-- [THC-IPv6](https://github.com/vanhauser-thc/thc-ipv6) - The standard IPv6 security test toolkit.
+- [THC-IPv6](https://github.com/vanhauser-thc/thc-ipv6) - IPv6 attack and test toolkit.
 - [Nmap](https://nmap.org/) - Network scanner; use `-6` for IPv6 targets.
 
 ## Services
-
-- [IPv6.rs](https://ipv6.rs) - An IPv6 tunnel provider that also provides the [Cloud Seeder](https://ipv6.rs/cloudseeder) open source appliance maintenance and deployment suite.
-
-- [17NAS IPv6 Test](https://17nas.com/ipv6-test.php) - Free IPv6 connection test; check IPv4/IPv6 addresses, latency, ISP info and dual-stack status in real time, no signup.
-
-- [IP for AI](https://ipforai.cc/en) - Free dual-stack check that shows your IPv4 and IPv6 exits separately (ASN, location, proxy signals), since AI services may be reached over a different path on each; also shows the exit each AI provider sees.
-
-- [Hurricane Electric Tunnel Broker](https://tunnelbroker.net/) - Free IPv6 connectivity over a tunnel.
-
+- [IPv6.rs](https://ipv6.rs) - IPv6 tunnel provider.
+- [17NAS IPv6 Test](https://17nas.com/ipv6-test.php) - IPv6 connection test.
+- [IP for AI](https://ipforai.cc/en) - Shows your IPv4 and IPv6 exit addresses separately.
+- [Hurricane Electric Tunnel Broker](https://tunnelbroker.net/) - Free 6in4 tunnels.
 - [test-ipv6.com](https://test-ipv6.com/) - Checks whether a client is ready for IPv6.
 
 ## Commands
@@ -71,8 +66,8 @@ A curated list of IPv6 materials and learning resources
 [Documentation](https://linux.die.net/man/8/ip)
 - `ip -6 neigh show` - Show neighbor cache
 - `ip -6 addr`/`ip -6 a`/ `ip -6 address` - Show IPv6 interfaces addresses
-- `ip address add 2002:db6::1/64 dev bt0` - Add IPv6 prefix to interface
-- `ip -6 addr flush label "en*"` - Clear all IPv6 addresses on an interface
+- `ip address add 2002:db6::1/64 dev bt0` - Add an IPv6 address to an interface
+- `ip -6 addr flush dev <interface>` - Remove all IPv6 addresses from an interface
 
 ### Bluetooth 6LoWPAN
 - Enable 6LoWPAN over Bluetooth
@@ -91,7 +86,7 @@ interface $iface
 {
   AdvSendAdvert on;
 
-  prefix 2b02:6009:aac0:c2a2::/64
+  prefix 2001:db8:0:1::/64
   {
     AdvOnLink on;
     AdvAutonomous on;
@@ -102,18 +97,18 @@ interface $iface
 
 ### IPv6 conf
 IPv6 configuration in `/etc/sysctl.conf`, `all` can be replaced with interface name
-- `net.ipv6.conf.all.accept_ra=2` - Enable or disable SLAAC
-  - 1 -> Enable (disabled, if forwarding=1)
-  - 0 -> Disable
-  - 2 -> Enable (for all)
+- `net.ipv6.conf.all.accept_ra=2` - Accept Router Advertisements
+  - 0 -> Never
+  - 1 -> Only if forwarding=0
+  - 2 -> Even if forwarding=1
 - `net.ipv6.conf.all.forwarding=1` - Enable IPv6 forwarding
 - `net.ipv6.conf.all.accept_ra_defrtr=1` - Learn the default router from Router Advertisements
-- `net.ipv6.conf.all.router_solicitations=1` - Number of Router Solicitations send, before assuming no router available
+- `net.ipv6.conf.all.router_solicitations=1` - Router Solicitations to send before assuming no router
 
 ### Disable Privacy Extensions
-When disabling privacy extensions, the Interface ID will be generated from the device's MAC address (EUI-64 format). This setting is only effective for managed devices because many operating systems also have built-in MAC address privacy options.
+With privacy extensions off, the Interface ID comes from the MAC address (EUI-64). If the OS randomizes the MAC, the Interface ID still changes.
 
-On Windows, open a command prompt as Administrator and paste the following commands:
+Windows, as Administrator:
 ```
 netsh interface ipv6 set global randomizeidentifiers=disabled store=active
 netsh interface ipv6 set global randomizeidentifiers=disabled store=persistent
@@ -121,7 +116,7 @@ netsh interface ipv6 set privacy state=disabled store=active
 netsh interface ipv6 set privacy state=disabled store=persistent
 ```
 
-On Linux, go to /etc/netplan and find the YAML configuration file there. Add ```ipv6-privacy: off``` and ```ipv6-address-generation: eui64``` to the appropriate interface:
+Linux with netplan, in the YAML file under `/etc/netplan`:
 ```
 network:
   version: 2
