@@ -39,6 +39,14 @@ A curated list of IPv6 materials and learning resources
 - [Bash ULA Generator](https://github.com/adeverteuil/bash-ula-generator)
 - [Radvd](https://github.com/reubenhwk/radvd)
 - [IPv6 Subnet Calculator](https://dailydebian.com/pages/ipv6-subnet-calculator) - Free web tool to expand and compress IPv6 addresses, find the first and last address of a prefix and split a prefix into /64 or other subnets.
+- [ipv6calc](https://github.com/pbiering/ipv6calc) - Address and prefix math, reverse DNS names.
+- [Kea](https://www.isc.org/kea/) - ISC DHCPv6 server with prefix delegation.
+- [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) - RA and DHCPv6 for small networks.
+- [Jool](https://jool.mx/) - NAT64/SIIT on Linux.
+- [ndisc6](https://www.remlab.net/ndisc6/) - `rdisc6` and `ndisc6`, the standard tools to debug RA and ND.
+- [Wireshark](https://www.wireshark.org/) - Packet capture and analysis.
+- [THC-IPv6](https://github.com/vanhauser-thc/thc-ipv6) - The standard IPv6 security test toolkit.
+- [Nmap](https://nmap.org/) - Network scanner; use `-6` for IPv6 targets.
 
 ## Services
 
@@ -47,6 +55,11 @@ A curated list of IPv6 materials and learning resources
 - [17NAS IPv6 Test](https://17nas.com/ipv6-test.php) - Free IPv6 connection test; check IPv4/IPv6 addresses, latency, ISP info and dual-stack status in real time, no signup.
 
 - [IP for AI](https://ipforai.cc/en) - Free dual-stack check that shows your IPv4 and IPv6 exits separately (ASN, location, proxy signals), since AI services may be reached over a different path on each; also shows the exit each AI provider sees.
+
+- [Hurricane Electric Tunnel Broker](https://tunnelbroker.net/) - Free IPv6 connectivity over a tunnel.
+
+- [test-ipv6.com](https://test-ipv6.com/) - Checks whether a client is ready for IPv6.
+
 ## Commands
 
 ### ping6
