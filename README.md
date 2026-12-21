@@ -54,6 +54,7 @@ A curated list of IPv6 materials and learning resources
 - [IP for AI](https://ipforai.cc/en) - Shows your IPv4 and IPv6 exit addresses separately.
 - [Hurricane Electric Tunnel Broker](https://tunnelbroker.net/) - Free 6in4 tunnels.
 - [test-ipv6.com](https://test-ipv6.com/) - Checks whether a client is ready for IPv6.
+- [Simafri Free VPS](https://www.simafri.com/en/free-vps/) - Free Linux VPS with its own public IPv6 address, root SSH and Docker; websites also reach IPv4 visitors through a shared front end. Requires a "Powered by Simafri VPS" link on the site and goes through a waiting list.
 
 ## Commands
 
