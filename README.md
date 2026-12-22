@@ -39,6 +39,7 @@ A curated list of IPv6 materials and learning resources
 - [Bash ULA Generator](https://github.com/adeverteuil/bash-ula-generator)
 - [Radvd](https://github.com/reubenhwk/radvd)
 - [IPv6 Subnet Calculator](https://dailydebian.com/pages/ipv6-subnet-calculator) - Web tool: expand/compress addresses, prefix ranges, subnet splits.
+- [CIDR Calculator](https://jhooq.com/tools/cidr-calculator/) - Visual IPv6 CIDR calculator.
 - [ipv6calc](https://github.com/pbiering/ipv6calc) - Address and prefix math, reverse DNS names.
 - [Kea](https://www.isc.org/kea/) - ISC DHCPv6 server with prefix delegation.
 - [dnsmasq](https://thekelleys.org.uk/dnsmasq/doc.html) - RA and DHCPv6 for small networks.
