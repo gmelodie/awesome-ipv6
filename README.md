@@ -53,6 +53,7 @@ A curated list of IPv6 materials and learning resources
 - [IPv6.rs](https://ipv6.rs) - IPv6 tunnel provider.
 - [17NAS IPv6 Test](https://17nas.com/ipv6-test.php) - IPv6 connection test.
 - [IP for AI](https://ipforai.cc/en) - Shows your IPv4 and IPv6 exit addresses separately.
+- [AnonymFlow WebRTC Leak Test](https://www.anonymflow.com/en/webrtc-leak-test) - Lists the browser WebRTC ICE candidates and flags public IPv6 addresses that bypass a VPN tunnel.
 - [Hurricane Electric Tunnel Broker](https://tunnelbroker.net/) - Free 6in4 tunnels.
 - [test-ipv6.com](https://test-ipv6.com/) - Checks whether a client is ready for IPv6.
 
